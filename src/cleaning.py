@@ -28,3 +28,26 @@ def standardise_addresses(df, mapping_path=MAPPING_PATH):
     assert len(df) == rows_before, "Merge changed the row count"
     assert df["address"].notna().all(), "Some addresses are not in the mapping table"
     return df
+
+def remove_duplicate_submissions(df):
+    keys = ["address", "Issue Category", "Description", "Date Noticed"]
+    df = df.sort_values("Start time").copy()
+    is_dup = df.duplicated(subset=keys, keep="first")
+    removed = df[is_dup]
+    cleaned = df[~is_dup].sort_values("Id").reset_index(drop=True)
+    assert len(cleaned) + len(removed) == len(df)
+    return cleaned, removed
+
+
+def fill_missing_dates(df):
+    df = df.copy()
+    df["date_noticed_filled"] = df["Date Noticed"].isna()
+    df["Date Noticed"] = df["Date Noticed"].fillna(df["Start time"].dt.normalize())
+    return df
+
+
+def add_days_to_resolve(df):
+    df = df.copy()
+    df["days_to_resolve"] = (df["Date Resolved"] - df["Date Noticed"]).dt.days
+    assert (df["days_to_resolve"].dropna() >= 0).all(), "Negative days to resolve"
+    return df

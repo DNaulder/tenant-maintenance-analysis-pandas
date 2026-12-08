@@ -1,0 +1,5 @@
+Id,Start time,Completion time,Tenant Address,Issue Category,Urgency,Description,Date Noticed,Contact Preference,Satisfaction with Resolution,Status,Date Resolved,Cost (NZD),Contractor,address_key,address
+21,2026-02-21 07:45:28,2026-02-21 07:46:06,22 West Close ,Garden,Low,Gutter full of leaves,2026-02-21,Phone,,Resolved,2026-03-14,82.0,Home Repair Co,22 west close,22 West Close
+36,2026-03-20 18:57:45,2026-03-20 18:58:39,3 Bond Street,Garden,Low,"Lawn needs mowing, mower broken",2026-03-20,Phone,,Resolved,2026-04-07,163.0,Green Thumb Gardens,3 bond street,3 Bond Street
+43,2026-03-31 10:25:00,2026-03-31 10:26:32,22 Wset Close,Appliance,Medium,Oven door wont close,2026-03-31,Email,,Resolved,2026-04-09,306.0,Home Repair Co,22 wset close,22 West Close
+91,2026-06-29 19:47:08,2026-06-29 19:47:44,3 Bond Stret,Appliance,Low,Dishwasher not draining,2026-06-29,Email,,Resolved,2026-07-12,102.0,FixIt Appliances,3 bond stret,3 Bond Street
